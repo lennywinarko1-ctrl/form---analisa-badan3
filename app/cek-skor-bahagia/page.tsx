@@ -1156,7 +1156,7 @@ export default function CekSkorBahagiaPage() {
         {screen === "scr-data" && (
           <section id="scr-data">
             <div className="card">
-              <h2 className="form-title">Profile Komposisi Tubuh Kamu</h2>
+              <h2 className="form-title">Profile Komposisi Tubuh</h2>
               <p className="sub">
                 Isi data dirimu dulu ya untuk menghitung status gizi, BMR, dan
                 TDEE kamu.
