@@ -1,0 +1,1603 @@
+:root {
+  --cream: #f7f2e7;
+  --card: #ffffff;
+  --ink: #22372b;
+  --ink-soft: #5a6e5f;
+  --green-deep: #1f5232;
+  --green: #3e8e55;
+  --leaf: #8fcb97;
+  --leaf-soft: #e4f2e3;
+  --sun: #ffc93c;
+  --sun-soft: #fff3d3;
+  --coral: #ef6b5d;
+  --coral-soft: #fde6e2;
+  --line: #e3e9df;
+  --gia: #f0472d;
+  --imt-red: #d64838;
+  --imt-red-soft: #fbe9e5;
+  --imt-amber: #e9a23b;
+  --imt-amber-soft: #fdf3d8;
+  --imt-orange: #f0802e;
+  --imt-orange-soft: #fdeedd;
+  --imt-green: #3e8e55;
+  --imt-green-soft: #e4f2e3;
+  --radius: 20px;
+  --shadow: 0 6px 24px rgba(31, 82, 50, 0.08);
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+#bahagia-score-app * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+#bahagia-score-app {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+#bahagia-score-app .wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem;
+  position: relative;
+  z-index: 0;
+  overflow-x: hidden;
+}
+#bahagia-score-app .wrap::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 60vw;
+  max-height: 380px;
+  background: url("/bahagia-score/images/background.png") center/contain
+    no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+#bahagia-score-app h1,
+#bahagia-score-app h2,
+#bahagia-score-app h3,
+#bahagia-score-app .display {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  color: var(--green-deep);
+}
+#bahagia-score-app button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+#bahagia-score-app .hidden {
+  display: none !important;
+}
+
+/* ---------- dark top bar ---------- */
+#bahagia-score-app .topbar-dark {
+  background: var(--green-deep);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 18px 20px;
+  margin: -1rem -1rem 0;
+}
+#bahagia-score-app .topbar-dark .hamburger {
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+}
+#bahagia-score-app .topbar-dark .hamburger span {
+  display: block;
+  width: 26px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+/* ---------- top bar ---------- */
+#bahagia-score-app .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px 8px;
+}
+#bahagia-score-app .topbar .logo-left {
+  height: auto;
+  width: 200px;
+  object-fit: contain;
+}
+#bahagia-score-app .topbar .logo-right {
+  height: auto;
+  width: 80px;
+  object-fit: contain;
+}
+
+/* ---------- hero ---------- */
+#bahagia-score-app .hero {
+  text-align: center;
+  padding: 22px 8px 10px;
+}
+#bahagia-score-app .hero h1 {
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+#bahagia-score-app .hero h1 .gia {
+  color: var(--gia);
+}
+#bahagia-score-app .hero p {
+  color: var(--ink-soft);
+  max-width: 340px;
+  margin: 0 auto 26px;
+  font-size: 0.95rem;
+}
+#bahagia-score-app .hero-photo {
+  width: 68%;
+  max-width: 260px;
+  margin: 0 auto 28px;
+}
+#bahagia-score-app .hero-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#bahagia-score-app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 15px 32px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(62, 142, 85, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+#bahagia-score-app .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(62, 142, 85, 0.42);
+}
+#bahagia-score-app .btn:active {
+  transform: translateY(0);
+}
+#bahagia-score-app .btn.ghost {
+  background: transparent;
+  color: var(--green-deep);
+  box-shadow: none;
+  border: 2px solid var(--green);
+  padding: 13px 30px;
+}
+#bahagia-score-app .btn.btn-white {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(34, 55, 43, 0.1);
+  padding: 16px 36px;
+}
+#bahagia-score-app .btn.btn-white:hover {
+  box-shadow: 0 10px 22px rgba(34, 55, 43, 0.14);
+}
+#bahagia-score-app .btn.btn-outline {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 1.05rem;
+  border: 1.5px solid var(--green);
+  padding: 16px 32px;
+  box-shadow: 0 4px 12px rgba(31, 82, 50, 0.1);
+}
+#bahagia-score-app .btn.btn-outline:hover {
+  box-shadow: 0 8px 18px rgba(31, 82, 50, 0.14);
+}
+#bahagia-score-app .btn.small {
+  padding: 10px 20px;
+  font-size: 0.88rem;
+}
+#bahagia-score-app .disclaimer {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-top: 22px;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- landing (cek-skor-bahagia) ---------- */
+#bahagia-score-app .lp-header {
+  background: #174f3d;
+  margin: -1rem -1rem 0;
+  padding: clamp(20px, 7vw, 50px) clamp(20px, 7vw, 50px) 0;
+  min-height: clamp(88px, 24vw, 150px);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+#bahagia-score-app .lp-hamburger {
+  background: none;
+  border: none;
+  padding: 0;
+  width: clamp(30px, 4.6vw, 45px);
+  height: clamp(20px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+#bahagia-score-app .lp-hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+#bahagia-score-app .lp-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 6px 30px;
+}
+#bahagia-score-app .lp-logo-left {
+  width: clamp(180px, 48vw, 250px);
+  height: auto;
+  object-fit: contain;
+}
+#bahagia-score-app .lp-logo-right {
+  width: clamp(60px, 18vw, 96px);
+  height: auto;
+  object-fit: contain;
+}
+
+#bahagia-score-app .lp-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.05rem, 8vw, 3rem);
+  line-height: 1.05;
+  color: #174f3d;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+  letter-spacing: -0.01em;
+}
+#bahagia-score-app .lp-title .lp-gia {
+  color: #f0442e;
+}
+
+#bahagia-score-app .lp-sub {
+  text-align: center;
+  color: #174f3d;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 3.9vw, 1.35rem);
+  line-height: 1.4;
+  margin: 18px auto 0;
+}
+
+#bahagia-score-app .lp-visual {
+  position: relative;
+  width: min(88vw, 360px);
+  margin: 28px auto 0;
+}
+#bahagia-score-app .lp-circle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 86%;
+  aspect-ratio: 1 / 1;
+  background: #f0442e;
+  border-radius: 50%;
+}
+#bahagia-score-app .lp-char {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 1;
+  object-fit: contain;
+}
+
+#bahagia-score-app .lp-pattern-zone {
+  position: relative;
+  margin-top: 26px;
+}
+#bahagia-score-app .lp-pattern-zone::before {
+  content: "";
+  position: absolute;
+  inset: -416px 36px;
+  background: url("/bahagia-score/images/background.png") center / contain
+    no-repeat;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+  bottom: 60px;
+}
+#bahagia-score-app .lp-cta-wrap,
+#bahagia-score-app .lp-promo {
+  position: relative;
+  z-index: 1;
+}
+
+#bahagia-score-app .lp-cta-wrap {
+  text-align: center;
+}
+#bahagia-score-app .lp-cta {
+  display: inline-block;
+  width: calc(100% - 40px);
+  max-width: 380px;
+  background: #fff;
+  color: #174f3d;
+  border: 2px solid #174f3d;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 5vw, 1.5rem);
+  padding: 15px 28px;
+  box-shadow: 0 8px 22px rgba(23, 79, 61, 0.16);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+#bahagia-score-app .lp-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(23, 79, 61, 0.22);
+}
+#bahagia-score-app .lp-cta:active {
+  transform: translateY(0);
+}
+
+#bahagia-score-app .lp-promo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid #f0442e;
+  border-radius: 22px;
+  background: transparent;
+  padding: 12px 12px 12px 2px;
+  margin: 30px 4px 0;
+  overflow: visible;
+}
+#bahagia-score-app .lp-promo-img-wrap {
+  width: 42%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin-left: -20px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#bahagia-score-app .lp-promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#bahagia-score-app .lp-promo-text {
+  flex: 1;
+  min-width: 0;
+  color: #174f3d;
+  font-size: clamp(0.85rem, 3.2vw, 1rem);
+  line-height: 1.35;
+  text-align: left;
+}
+#bahagia-score-app .lp-promo-text b {
+  font-weight: 800;
+}
+#bahagia-score-app .lp-promo-text .lp-red {
+  color: #f0442e;
+}
+
+#bahagia-score-app .lp-disclaimer {
+  text-align: center;
+  color: #174f3d;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 32px auto 0;
+  padding: 0 6px;
+}
+#bahagia-score-app .lp-terms {
+  text-align: center;
+  color: #174f3d;
+  font-size: 0.72rem;
+  margin-top: 14px;
+}
+
+/* ---------- step progress ---------- */
+#bahagia-score-app .progress-shell {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(var(--cream) 82%, rgba(252, 249, 239, 0));
+  padding: 10px 4px 18px;
+  z-index: 10;
+}
+#bahagia-score-app .progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#bahagia-score-app .step-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green-deep);
+  box-shadow: 0 3px 10px rgba(31, 82, 50, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#bahagia-score-app .step-icon svg {
+  width: 26px;
+  height: 26px;
+}
+#bahagia-score-app .step-icon .icon-q {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--green-deep);
+}
+#bahagia-score-app .progress-main {
+  flex: 1;
+  min-width: 0;
+}
+#bahagia-score-app .step-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+#bahagia-score-app .step-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--gia);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+#bahagia-score-app .step-sub {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#bahagia-score-app .step-back {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green-deep);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#bahagia-score-app .step-back svg {
+  width: 15px;
+  height: 15px;
+}
+#bahagia-score-app .track {
+  height: 10px;
+  background: #e0ddd6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#bahagia-score-app .fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gia);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ---------- cards & form ---------- */
+#bahagia-score-app .card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 20px;
+  margin-bottom: 16px;
+}
+#bahagia-score-app .card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+#bahagia-score-app .card h2.form-title {
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+#bahagia-score-app .card .sub {
+  color: var(--ink);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+#bahagia-score-app .field {
+  margin-bottom: 18px;
+}
+#bahagia-score-app .field label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--green-deep);
+}
+#bahagia-score-app .field label.label-soft {
+  font-weight: 500;
+  font-size: 0.82rem;
+  text-transform: none;
+  color: var(--ink);
+}
+#bahagia-score-app .field label .field-hint {
+  font-weight: 400;
+  font-size: 0.8rem;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+#bahagia-score-app .field input,
+#bahagia-score-app .field select {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid #dfe3dc;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #eceee9;
+  color: var(--ink);
+}
+#bahagia-score-app .field input::placeholder {
+  color: #8f978f;
+}
+#bahagia-score-app .field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6e5f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 16px;
+  padding-right: 46px;
+}
+#bahagia-score-app .field input:focus,
+#bahagia-score-app .field select:focus {
+  outline: 2px solid var(--leaf);
+  border-color: var(--green);
+}
+#bahagia-score-app .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#bahagia-score-app .seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#bahagia-score-app .seg button {
+  padding: 14px 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid #dfe3dc;
+  background: #fff;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--ink);
+  transition: all 0.15s;
+}
+#bahagia-score-app .seg button.active {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: #fff;
+  font-weight: 600;
+}
+#bahagia-score-app .err {
+  color: var(--coral);
+  font-size: 0.78rem;
+  margin-top: 4px;
+  display: none;
+}
+
+/* ---------- profile komposisi (snapshot) ---------- */
+#bahagia-score-app .stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0 26px;
+}
+#bahagia-score-app .stat {
+  background: #fdf3f1;
+  border: 1.5px solid var(--coral);
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  text-align: center;
+}
+#bahagia-score-app .stat-k {
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--gia);
+}
+#bahagia-score-app .stat-v {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--gia);
+  line-height: 1.2;
+  margin: 6px 0 10px;
+}
+#bahagia-score-app .stat-v .u {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+#bahagia-score-app .stat-b {
+  background: var(--coral);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* IMT status tone. Applied to the IMT stat card via class */
+#bahagia-score-app .stat.imt-red    { --imt-c: var(--imt-red);    --imt-bg: var(--imt-red-soft); }
+#bahagia-score-app .stat.imt-amber  { --imt-c: var(--imt-amber);  --imt-bg: var(--imt-amber-soft); }
+#bahagia-score-app .stat.imt-orange { --imt-c: var(--imt-orange); --imt-bg: var(--imt-orange-soft); }
+#bahagia-score-app .stat.imt-green  { --imt-c: var(--imt-green);  --imt-bg: var(--imt-green-soft); }
+#bahagia-score-app .stat.imt-red,
+#bahagia-score-app .stat.imt-amber,
+#bahagia-score-app .stat.imt-orange,
+#bahagia-score-app .stat.imt-green {
+  background: var(--imt-bg);
+  border-color: var(--imt-c);
+}
+#bahagia-score-app .stat.imt-red .stat-k,
+#bahagia-score-app .stat.imt-red .stat-v,
+#bahagia-score-app .stat.imt-amber .stat-k,
+#bahagia-score-app .stat.imt-amber .stat-v,
+#bahagia-score-app .stat.imt-orange .stat-k,
+#bahagia-score-app .stat.imt-orange .stat-v,
+#bahagia-score-app .stat.imt-green .stat-k,
+#bahagia-score-app .stat.imt-green .stat-v {
+  color: var(--imt-c);
+}
+#bahagia-score-app .stat.imt-red .stat-b,
+#bahagia-score-app .stat.imt-amber .stat-b,
+#bahagia-score-app .stat.imt-orange .stat-b,
+#bahagia-score-app .stat.imt-green .stat-b {
+  background: var(--imt-c);
+}
+
+/* Netral — untuk angka informatif (BMR/TDEE) yang tidak punya penilaian baik/buruk */
+#bahagia-score-app .stat.stat-neutral {
+  background: var(--cream);
+  border-color: var(--line);
+}
+#bahagia-score-app .stat.stat-neutral .stat-k,
+#bahagia-score-app .stat.stat-neutral .stat-v {
+  color: var(--ink);
+}
+#bahagia-score-app .stat.stat-neutral .stat-b {
+  background: var(--ink-soft);
+}
+
+/* ---------- note boxes ---------- */
+#bahagia-score-app .note {
+  background: #fff;
+  border: 1.5px solid var(--green-deep);
+  border-left: 9px solid var(--coral);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+#bahagia-score-app .note b {
+  color: var(--green-deep);
+  font-weight: 700;
+}
+#bahagia-score-app .note-score {
+  border-left-color: var(--green-deep);
+  margin-top: 26px;
+  padding: 14px 18px;
+}
+#bahagia-score-app .note-score .score-head {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--green-deep);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#bahagia-score-app .note-score .score-value {
+  color: var(--gia);
+}
+#bahagia-score-app .note-score .score-sub {
+  font-size: 0.8rem;
+  color: var(--ink);
+  padding-top: 10px;
+  text-align: center;
+}
+
+/* ---------- button row ---------- */
+#bahagia-score-app .btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 14px;
+  margin-top: 26px;
+}
+#bahagia-score-app .btn-row .btn {
+  width: 100%;
+  font-weight: 500;
+  font-size: 1.05rem;
+  padding: 16px 12px;
+}
+#bahagia-score-app .btn.btn-red {
+  background: var(--gia);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(240, 71, 45, 0.28);
+}
+#bahagia-score-app .btn.btn-green {
+  background: var(--green-deep);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(31, 82, 50, 0.28);
+}
+
+/* ---------- snapshot ---------- */
+#bahagia-score-app .snap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+#bahagia-score-app .snap {
+  background: var(--leaf-soft);
+  border-radius: 16px;
+  padding: 14px;
+}
+#bahagia-score-app .snap .k {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+#bahagia-score-app .snap .v {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--green-deep);
+  line-height: 1.2;
+}
+#bahagia-score-app .snap .u {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+#bahagia-score-app .snap.warn {
+  background: var(--sun-soft);
+}
+#bahagia-score-app .snap.bad {
+  background: var(--coral-soft);
+}
+#bahagia-score-app .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+#bahagia-score-app .badge.ok {
+  background: var(--green);
+  color: #fff;
+}
+#bahagia-score-app .badge.warn {
+  background: var(--sun);
+  color: #6b4a00;
+}
+#bahagia-score-app .badge.bad {
+  background: var(--coral);
+  color: #fff;
+}
+#bahagia-score-app .edu {
+  background: #f5f8f2;
+  border-left: 4px solid var(--leaf);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+#bahagia-score-app .edu b {
+  color: var(--green-deep);
+}
+
+/* ---------- quiz ---------- */
+#bahagia-score-app .pillar-banner {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+#bahagia-score-app .pillar-ic {
+  width: 72px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1.5px solid var(--green-deep);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+#bahagia-score-app .pillar-ic img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#bahagia-score-app .pillar-ic .ic-fallback {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+#bahagia-score-app .pillar-name {
+  flex: 1;
+  background: var(--green-deep);
+  color: #fff;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+#bahagia-score-app .qtext {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green-deep);
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.35;
+}
+#bahagia-score-app .opts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+#bahagia-score-app .opt {
+  text-align: center;
+  padding: 16px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--green-deep);
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--green-deep);
+  line-height: 1.35;
+  transition: all 0.12s;
+}
+#bahagia-score-app .opt:hover {
+  background: #fdf3f1;
+}
+#bahagia-score-app .opt.active {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+}
+#bahagia-score-app .plate-img {
+  margin-bottom: 14px;
+}
+#bahagia-score-app .plate-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+#bahagia-score-app .plates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#bahagia-score-app .plate-card {
+  background: #fdfdfb;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 8px;
+  text-align: center;
+}
+#bahagia-score-app .plate-card svg {
+  width: 100%;
+  height: auto;
+}
+#bahagia-score-app .plate-card .pl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+#bahagia-score-app .plate-card .pd {
+  font-size: 0.66rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+#bahagia-score-app .plate-card.a .pl {
+  color: var(--coral);
+}
+#bahagia-score-app .plate-card.b .pl {
+  color: #c98a00;
+}
+#bahagia-score-app .plate-card.c .pl {
+  color: var(--green);
+}
+#bahagia-score-app .navrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+}
+#bahagia-score-app .back {
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bahagia-score-app .back:hover {
+  color: var(--green-deep);
+}
+
+/* ---------- results ---------- */
+#bahagia-score-app .result-hero {
+  text-align: center;
+  padding: 18px 0 0;
+}
+#bahagia-score-app .result-tagline {
+  font-size: 1.05rem;
+  color: var(--green-deep);
+  max-width: 380px;
+  margin: 0 auto 10px;
+  line-height: 1.4;
+}
+#bahagia-score-app .score-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#bahagia-score-app .score-ring {
+  position: relative;
+  width: 58%;
+  max-width: 240px;
+  flex-shrink: 0;
+  margin-bottom: 2rem;
+  transform: translate(40px, 7px);
+  z-index: 10;
+}
+#bahagia-score-app .score-ring svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#bahagia-score-app .score-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-12px);
+}
+#bahagia-score-app .score-num .n {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.85rem;
+  color: #22a05c;
+  line-height: 1.18;
+}
+#bahagia-score-app .score-num .of {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  border-top: 1px solid #c9cfc8;
+  padding-top: 3px;
+  margin-top: 20px;
+  min-width: 74px;
+}
+#bahagia-score-app .score-num .lbl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #22a05c;
+  line-height: 1.15;
+  margin-top: 2px;
+  /* wide enough that the longest label wraps to 2 lines, matching the share
+     card, so it stays clear of the ring stroke */
+  max-width: 160px;
+}
+#bahagia-score-app .gia-point {
+  width: 52%;
+  height: auto;
+  display: block;
+  margin-left: -12%;
+  transform: translate(10px, 64px);
+}
+#bahagia-score-app .result-card {
+  position: relative;
+  z-index: 1;
+  margin-top: -18px;
+  padding: 26px 20px;
+}
+#bahagia-score-app .card h2.sub-title {
+  font-size: 1.05rem;
+  margin: 22px 0 12px;
+}
+#bahagia-score-app .pillar-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 18px 0 26px;
+}
+#bahagia-score-app .pb .pb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+#bahagia-score-app .pb .pb-head span:first-child {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--green-deep);
+}
+#bahagia-score-app .pb .pb-head .sc {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+#bahagia-score-app .pb .pb-track {
+  height: 20px;
+  background: #eceee9;
+  border: 1px solid #e0e3dd;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#bahagia-score-app .pb .pb-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0;
+  transition: width 1s ease 0.3s;
+}
+#bahagia-score-app .pb .pb-note {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+/* ---------- share your score ---------- */
+#bahagia-score-app .share-score {
+  position: relative;
+  background: #f65348;
+  overflow: hidden;
+  text-align: center;
+  margin: 0 -1rem;
+}
+#bahagia-score-app .share-score::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 175%;
+  height: 300px;
+  background: #fff;
+  border-radius: 50% 50% 0 0;
+}
+#bahagia-score-app .share-top {
+  position: relative;
+  z-index: 1;
+  padding: 40px 20px 0;
+}
+#bahagia-score-app .share-title {
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 8vw, 32px);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+#bahagia-score-app .share-desc,
+#bahagia-score-app .share-promo {
+  color: #fff;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#bahagia-score-app .share-desc {
+  font-size: 15px;
+  line-height: 1.35;
+}
+#bahagia-score-app .share-desc b,
+#bahagia-score-app .share-promo b {
+  font-weight: 800;
+}
+#bahagia-score-app .share-promo {
+  font-size: 14px;
+  line-height: 1.35;
+  margin-top: 14px;
+}
+#bahagia-score-app .share-food {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(310px, 80%);
+  margin: 16px auto -22px;
+  object-fit: contain;
+}
+#bahagia-score-app .share-foot {
+  position: relative;
+  z-index: 3;
+  padding: 56px 20px 26px;
+}
+#bahagia-score-app .share-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+#bahagia-score-app .btn.share-next,
+#bahagia-score-app .btn.share-ig {
+  width: 308px;
+  max-width: 90%;
+  height: 49px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 28px;
+  padding: 0 20px;
+}
+#bahagia-score-app .btn.share-next {
+  background: #174f3d;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(23, 79, 61, 0.3);
+}
+#bahagia-score-app .btn.share-ig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(221, 42, 123, 0.35);
+}
+#bahagia-score-app .btn.share-ig:disabled {
+  opacity: 0.7;
+}
+
+body > div > img[src^="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP"] {
+  display: inline;
+}
+
+/* ---------- offscreen 9:16 story card used for the shared image ---------- */
+#bahagia-score-app .share-card {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 540px;
+  height: 960px;
+  overflow: hidden;
+  background: var(--cream);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+#bahagia-score-app .share-card .sc-bg {
+  position: absolute;
+  inset: 0;
+  background: url("/bahagia-score/images/background.png") center/cover no-repeat;
+  mix-blend-mode: multiply;
+}
+#bahagia-score-app .share-card .sc-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 26px 22px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* logos */
+#bahagia-score-app .share-card .sc-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+#bahagia-score-app .share-card .sc-logos img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+#bahagia-score-app .share-card .sc-headline {
+  display: block;
+  width: 76%;
+  height: auto;
+  margin: 12px auto 0;
+}
+
+#bahagia-score-app .share-card .sc-hero {
+  position: relative;
+  height: 246px;
+  margin-top: 2px;
+}
+#bahagia-score-app .share-card .sc-ring {
+  position: absolute;
+  left: 22px;
+  bottom: 2px;
+  width: 220px;
+  z-index: 2;
+}
+#bahagia-score-app .share-card .sc-ring svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#bahagia-score-app .share-card .sc-num {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#bahagia-score-app .share-card .sc-num .n {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.75rem;
+  line-height: 1.18;
+}
+#bahagia-score-app .share-card .sc-num .of {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  border-top: 1px solid #c9cfc8;
+  padding-top: 3px;
+  margin-top: 4px;
+  min-width: 68px;
+  text-align: center;
+}
+#bahagia-score-app .share-card .sc-num .lbl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.86rem;
+  line-height: 1.05;
+  margin-top: 3px;
+  max-width: 140px;
+  text-align: center;
+}
+#bahagia-score-app .share-card .sc-gia {
+  position: absolute;
+  right: -4px;
+  height: 330px;
+  width: auto;
+  display: block;
+  z-index: 1;
+}
+#bahagia-score-app .share-card .sc-gia--thingking-gia {
+  bottom: -86px;
+}
+#bahagia-score-app .share-card .sc-gia--dr-gia {
+  bottom: -72px;
+}
+
+#bahagia-score-app .share-card .sc-panel {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 26px 26px 0 0;
+  padding: 24px 16px 20px;
+  box-shadow: 0 -4px 22px rgba(31, 82, 50, 0.08);
+}
+#bahagia-score-app .share-card .sc-grid {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
+}
+#bahagia-score-app .share-card .sc-tile {
+  width: calc(50% - 6px);
+  border-radius: 16px;
+  padding: 0 10px 14px;
+  text-align: center;
+}
+#bahagia-score-app .share-card .sc-tile-head {
+  display: block;
+  width: 94%;
+  margin: -11px auto 0;
+  border-radius: 999px;
+  height: 22px;
+  line-height: 19px;
+  padding: 0 6px 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+#bahagia-score-app .share-card .sc-tile-score {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--green-deep);
+  margin: 6px 0 6px;
+}
+#bahagia-score-app .share-card .sc-tile-score .pc {
+  font-size: 0.68em;
+  margin-left: 1px;
+}
+#bahagia-score-app .share-card .sc-tile-note {
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: var(--green-deep);
+}
+
+/* ---------- share toast ---------- */
+.share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  background: var(--green-deep);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 88vw;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9999;
+}
+.share-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- kebutuhan energi ---------- */
+#bahagia-score-app .energy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0 26px;
+}
+#bahagia-score-app .energy {
+  background: linear-gradient(180deg, #fff, #f2f8f2);
+  border: 1.5px solid var(--green-deep);
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  text-align: center;
+}
+#bahagia-score-app .energy-k {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--green-deep);
+}
+#bahagia-score-app .energy-v {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--green-deep);
+  line-height: 1.2;
+}
+#bahagia-score-app .energy-u {
+  font-size: 0.85rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+#bahagia-score-app .energy-b {
+  background: var(--green-deep);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#bahagia-score-app .promo {
+  border: 1.5px solid var(--green-deep);
+  border-radius: 20px;
+  padding: 22px 18px;
+  text-align: center;
+}
+#bahagia-score-app .promo h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+#bahagia-score-app .promo p {
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+#bahagia-score-app .btn.btn-bright {
+  background: #22a05c;
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 15px 14px;
+  box-shadow: 0 6px 16px rgba(34, 160, 92, 0.28);
+}
+/* ---------- rekomendasi program ---------- */
+#bahagia-score-app .prog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  margin-top: 2.5rem;
+}
+#bahagia-score-app .prog {
+  position: relative;
+  border: 1.5px solid var(--green-deep);
+  border-radius: 20px;
+  padding: 20px 18px;
+}
+#bahagia-score-app .prog-img {
+  position: absolute;
+  right: -8%;
+  top: 54%;
+  transform: translateY(-39%);
+  width: 46%;
+  max-width: 200px;
+  height: auto;
+  pointer-events: none;
+}
+#bahagia-score-app .prog-body {
+  position: relative;
+  z-index: 1;
+  width: 68%;
+}
+#bahagia-score-app .prog h3 {
+  color: var(--gia);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 5px;
+}
+#bahagia-score-app .prog p {
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+#bahagia-score-app .prog .prog-spec {
+  font-size: 0.98rem;
+  margin: 2px 0 14px;
+}
+#bahagia-score-app .prog-cta {
+  display: block;
+  text-decoration: none;
+}
+#bahagia-score-app .prog-cta .btn {
+  width: 100%;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 14px 12px;
+}
+
+#bahagia-score-app .insight {
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+#bahagia-score-app .insight.good {
+  background: var(--leaf-soft);
+}
+#bahagia-score-app .insight.improve {
+  background: var(--sun-soft);
+}
+#bahagia-score-app .insight b {
+  color: var(--green-deep);
+}
+#bahagia-score-app .cta-card {
+  background: linear-gradient(135deg, var(--green-deep), var(--green));
+  color: #fff;
+  text-align: center;
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  margin-top: 20px;
+}
+#bahagia-score-app .cta-card h3 {
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+#bahagia-score-app .cta-card p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 16px;
+}
+#bahagia-score-app .cta-card .btn {
+  background: var(--sun);
+  color: #5a3e00;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+#bahagia-score-app .foot-note {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+#bahagia-score-app .result-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+#bahagia-score-app .methodology {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 10px;
+}
+
+@media (max-width: 420px) {
+  #bahagia-score-app .plates {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bahagia-score-app * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
