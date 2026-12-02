@@ -827,40 +827,6 @@ export default function CekSkorBahagiaPage() {
     return { total, labelObj, rows, strengths, improves, shareRows };
   }, [answers, metrics]);
 
-  useEffect(() => {
-    if (screen !== "scr-result" || !resultData) {
-      setRingAnimate(false);
-      setBarAnimate(false);
-      return;
-    }
-
-    const total = resultData.total;
-    setDisplayScore(0);
-    const step = Math.max(1, Math.round(total / 40));
-    let current = 0;
-
-    const intervalId = setInterval(() => {
-      current = Math.min(total, current + step);
-      setDisplayScore(current);
-      if (current >= total) clearInterval(intervalId);
-    }, 30);
-
-    const rafId = requestAnimationFrame(() => {
-      setRingAnimate(true);
-      requestAnimationFrame(() => setBarAnimate(true));
-    });
-
-    const shareTimeout = setTimeout(() => {
-      shareBlobRef.current = prepareShareImage();
-    }, 1500);
-
-    return () => {
-      clearInterval(intervalId);
-      cancelAnimationFrame(rafId);
-      clearTimeout(shareTimeout);
-    };
-  }, [screen, resultData]);
-
   const prepareShareImage = async (): Promise<Blob | null> => {
     if (!resultData || !appRef.current) return null;
     await loadHtml2Canvas();
@@ -949,6 +915,42 @@ export default function CekSkorBahagiaPage() {
       card.remove();
     }
   };
+
+  useEffect(() => {
+    if (screen !== "scr-result" || !resultData) {
+      const resetId = requestAnimationFrame(() => {
+        setRingAnimate(false);
+        setBarAnimate(false);
+      });
+      return () => cancelAnimationFrame(resetId);
+    }
+
+    const total = resultData.total;
+    const step = Math.max(1, Math.round(total / 40));
+    let current = 0;
+
+    const intervalId = setInterval(() => {
+      current = Math.min(total, current + step);
+      setDisplayScore(current);
+      if (current >= total) clearInterval(intervalId);
+    }, 30);
+
+    const rafId = requestAnimationFrame(() => {
+      setDisplayScore(0);
+      setRingAnimate(true);
+      requestAnimationFrame(() => setBarAnimate(true));
+    });
+
+    const shareTimeout = setTimeout(() => {
+      shareBlobRef.current = prepareShareImage();
+    }, 1500);
+
+    return () => {
+      clearInterval(intervalId);
+      cancelAnimationFrame(rafId);
+      clearTimeout(shareTimeout);
+    };
+  }, [screen, resultData]);
 
   const showShareToast = (msg: string) => {
     setToastMsg(msg);

@@ -39,12 +39,17 @@ function useCountdown(targetDate: Date): CountdownTime {
       return { days, hours, minutes, seconds };
     }
 
-    setTimeLeft(calculateTimeLeft());
+    const initId = setTimeout(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 0);
     const intervalId = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
 
-    return () => clearInterval(intervalId);
+    return () => {
+      clearTimeout(initId);
+      clearInterval(intervalId);
+    };
   }, [targetDate]);
 
   return timeLeft;
