@@ -1,4 +1,5 @@
 import {
+  ACTIVITY_LABELS,
   CARD_H,
   CARD_W,
   IMG_BASE,
@@ -13,6 +14,7 @@ import type {
   PillarConfig,
   PillarKey,
   ResultData,
+  SaveResultPayload,
   ShareRow,
   UserProfile,
 } from "@/types/bahagia";
@@ -294,4 +296,54 @@ export async function generateShareImageBlob(
   } finally {
     card.remove();
   }
+}
+
+export function buildSaveResultPayload(
+  profile: UserProfile,
+  metrics: ComputedMetrics,
+  resultData: ResultData
+): SaveResultPayload | null {
+  if (!profile.gender) return null;
+
+  const findScore = (key: PillarKey | null) =>
+    resultData.rows.find((row) => row.key === key)?.score ?? 0;
+
+  return {
+    submittedAt: new Date().toISOString(),
+    profile: {
+      nama: profile.nama.trim(),
+      telp: profile.telp.trim(),
+      usia: Number(profile.usia),
+      gender: profile.gender,
+      genderLabel: profile.gender === "F" ? "Perempuan" : "Laki-laki",
+      bb: Number(profile.bb),
+      tb: Number(profile.tb),
+      lp: Number(profile.lp),
+      activityMultiplier: Number(profile.act),
+      activityLabel: ACTIVITY_LABELS[profile.act] ?? profile.act,
+    },
+    metrics: {
+      imt: Number(metrics.imt.toFixed(1)),
+      imtCat: metrics.imtCat,
+      imtScore: metrics.imtScore,
+      lpOk: metrics.lpOk,
+      lpScore: metrics.lpScore,
+      bmr: Math.round(metrics.bmr),
+      tdee: Math.round(metrics.tdee),
+    },
+    scores: {
+      total: resultData.total,
+      category: resultData.labelObj.label,
+      bodyScore: findScore(null),
+      nourish: findScore("nourish"),
+      move: findScore("move"),
+      recover: findScore("recover"),
+      hydrate: findScore("hydrate"),
+      balance: findScore("balance"),
+    },
+    insights: {
+      strengths: resultData.strengths.map((item) => item.P.name),
+      improves: resultData.improves.map((item) => item.P.name),
+    },
+  };
 }

@@ -116,3 +116,51 @@ export interface ProgressMeta {
   icon: StepIconType;
   showBack: boolean;
 }
+
+export type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+export interface SaveResultPayload {
+  submittedAt: string;
+  profile: {
+    nama: string;
+    telp: string;
+    usia: number;
+    gender: "F" | "M";
+    genderLabel: string;
+    bb: number;
+    tb: number;
+    lp: number;
+    activityMultiplier: number;
+    activityLabel: string;
+  };
+  metrics: {
+    imt: number;
+    imtCat: string;
+    imtScore: number;
+    lpOk: boolean;
+    lpScore: number;
+    bmr: number;
+    tdee: number;
+  };
+  scores: {
+    total: number;
+    category: string;
+    bodyScore: number;
+    nourish: number;
+    move: number;
+    recover: number;
+    hydrate: number;
+    balance: number;
+  };
+  insights: {
+    strengths: string[];
+    improves: string[];
+  };
+}
+
+export interface SaveResultResponse {
+  ok: boolean;
+  message?: string;
+  error?: string;
+}
+

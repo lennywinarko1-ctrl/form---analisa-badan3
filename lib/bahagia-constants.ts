@@ -11,6 +11,14 @@ export const STORY_W = 1080;
 export const CARD_W = 540;
 export const CARD_H = 960;
 
+export const ACTIVITY_LABELS: Record<string, string> = {
+  "1.2": "Sedentary — banyak duduk",
+  "1.375": "Ringan — olahraga 1–2x/minggu / jalan kaki ringan",
+  "1.55": "Sedang — olahraga intensif 3–5x/minggu",
+  "1.725": "Berat — olahraga intensif 6–7x/minggu",
+  "1.9": "Sangat Berat — atlet / kerja fisik",
+};
+
 export const PILLARS: Record<PillarKey, PillarConfig> = {
   nourish: {
     name: "Nourish",

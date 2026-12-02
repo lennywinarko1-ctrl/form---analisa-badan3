@@ -1,12 +1,16 @@
 "use client";
 
+import { SaveStatusNotice } from "@/components/bahagia/SaveStatusNotice";
 import { IMG_BASE } from "@/lib/bahagia-constants";
-import type { ResultData } from "@/types/bahagia";
+import type { ResultData, SaveStatus } from "@/types/bahagia";
 
 interface ResultScreenProps {
   resultData: ResultData;
   barAnimate: boolean;
   isSharing: boolean;
+  saveStatus: SaveStatus;
+  saveError: string | null;
+  onRetrySave: () => void;
   onShare: () => void;
   onNext: () => void;
 }
@@ -15,6 +19,9 @@ export function ResultScreen({
   resultData,
   barAnimate,
   isSharing,
+  saveStatus,
+  saveError,
+  onRetrySave,
   onShare,
   onNext,
 }: ResultScreenProps) {
@@ -46,6 +53,11 @@ export function ResultScreen({
             </div>
           ))}
         </div>
+        <SaveStatusNotice
+          status={saveStatus}
+          error={saveError}
+          onRetry={onRetrySave}
+        />
       </div>
 
       <div className="share-score">

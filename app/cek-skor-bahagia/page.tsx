@@ -13,6 +13,7 @@ import { SnapshotScreen } from "@/components/bahagia/SnapshotScreen";
 import { Topbar } from "@/components/bahagia/Topbar";
 import { useBahagiaQuiz } from "@/hooks/useBahagiaQuiz";
 import { useResultAnimation } from "@/hooks/useResultAnimation";
+import { useSaveResult } from "@/hooks/useSaveResult";
 import { useShareScore } from "@/hooks/useShareScore";
 import "./style.css";
 
@@ -46,6 +47,13 @@ export default function CekSkorBahagiaPage() {
     screen,
     resultData,
     appRef
+  );
+
+  const { saveStatus, saveError, retrySave } = useSaveResult(
+    screen,
+    profile,
+    metrics,
+    resultData
   );
 
   return (
@@ -100,6 +108,9 @@ export default function CekSkorBahagiaPage() {
             resultData={resultData}
             barAnimate={barAnimate}
             isSharing={isSharing}
+            saveStatus={saveStatus}
+            saveError={saveError}
+            onRetrySave={retrySave}
             onShare={handleShareToInstagram}
             onNext={() => navigateScreen("scr-program")}
           />

@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-02] - Save Results to Google Sheets & Telegram Notification
+
+### Added
+- **Server API Route (`app/api/save-result/route.ts`)**:
+  - Added `POST /api/save-result` endpoint to validate completed screening payloads and forward them server-side to `process.env.GOOGLE_SHEETS_WEBHOOK_URL` with clear success/error responses and missing-config handling.
+- **Environment Configuration (`.env.example`)**:
+  - Declared `GOOGLE_SHEETS_WEBHOOK_URL=` placeholder for server-side webhook configuration.
+- **Types, Constants & Payload Builder**:
+  - `types/bahagia.ts`: Added `SaveStatus`, `SaveResultPayload`, and `SaveResultResponse`.
+  - `lib/bahagia-constants.ts`: Added `ACTIVITY_LABELS` lookup map.
+  - `lib/bahagia-utils.ts`: Added `buildSaveResultPayload` to serialize profile, metrics, pillar scores, and insights.
+- **Frontend Save Flow**:
+  - `hooks/useSaveResult.ts`: Added auto-save hook on result completion (`scr-result`) with payload deduplication, loading/saved/error state tracking, and manual retry.
+  - `components/bahagia/SaveStatusNotice.tsx`: Added UI status notice for saving, success, and retryable error feedback.
+  - `app/cek-skor-bahagia/style.css`: Added scoped `.save-status` styles inside `#bahagia-score-app`.
+- **Google Apps Script & Setup Guide**:
+  - `scripts/google-apps-script.gs`: Complete `Code.gs` script with `doPost(e)`, auto-creation and formatting of the `Results` sheet headers + frozen row 1, formula-injection-safe row appending, and Telegram HTML summary via `PropertiesService.getScriptProperties()`.
+  - `scripts/SETUP_SHEETS_TELEGRAM.md`: Step-by-step instructions for Telegram bot setup, Script Properties, Web App deployment, and Next.js env configuration.
+
+### Changed
+- `components/bahagia/ResultScreen.tsx`: Integrated `<SaveStatusNotice />` inside the result breakdown card.
+- `app/cek-skor-bahagia/page.tsx`: Wired `useSaveResult` and passed save state/retry props to `ResultScreen`.
+- `ARCHITECTURE.md`: Documented the `/api/save-result` endpoint, `useSaveResult` data flow, `.env.example`, and `scripts/` integration.
+
 ## [2026-12-01] - Modularize `cek-skor-bahagia` Page & Add Documentation
 
 ### Refactored

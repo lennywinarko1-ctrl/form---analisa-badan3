@@ -1589,6 +1589,50 @@ body > div > img[src^="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP"] {
   margin-top: 10px;
 }
 
+#bahagia-score-app .save-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+#bahagia-score-app .save-status.is-saving {
+  background: var(--cream);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+#bahagia-score-app .save-status.is-saved {
+  background: var(--leaf-soft);
+  color: var(--green-deep);
+  border: 1px solid var(--leaf);
+}
+#bahagia-score-app .save-status.is-error {
+  background: var(--coral-soft);
+  color: #b0392c;
+  border: 1px solid var(--coral);
+}
+#bahagia-score-app .save-status-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#bahagia-score-app .save-retry {
+  background: #fff;
+  color: #b0392c;
+  border: 1px solid var(--coral);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+#bahagia-score-app .save-retry:hover {
+  background: var(--coral);
+  color: #fff;
+}
+
 @media (max-width: 420px) {
   #bahagia-score-app .plates {
     grid-template-columns: repeat(3, 1fr);
