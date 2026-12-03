@@ -7,6 +7,7 @@ import {
   PILLARS,
   PILLAR_TIPS,
   QUESTIONS,
+  SCHEMA_VERSION,
   STORY_W,
 } from "@/lib/bahagia-constants";
 import type {
@@ -298,18 +299,59 @@ export async function generateShareImageBlob(
   }
 }
 
+export function generateSubmissionId(date = new Date()): string {
+  const yyyy = String(date.getFullYear());
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+  let suffix = "";
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    for (let i = 0; i < 4; i++) {
+      suffix += chars[bytes[i] % chars.length];
+    }
+  } else {
+    for (let i = 0; i < 4; i++) {
+      suffix += chars[Math.floor(Math.random() * chars.length)];
+    }
+  }
+
+  return `BG-${yyyy}${mm}${dd}-${suffix}`;
+}
+
 export function buildSaveResultPayload(
   profile: UserProfile,
   metrics: ComputedMetrics,
-  resultData: ResultData
+  resultData: ResultData,
+  chosenOptions: Record<number, number>,
+  submissionId: string
 ): SaveResultPayload | null {
   if (!profile.gender) return null;
 
   const findScore = (key: PillarKey | null) =>
     resultData.rows.find((row) => row.key === key)?.score ?? 0;
 
+  const answers: Record<number, number> = {};
+  for (const question of QUESTIONS) {
+    const selectedIdx = chosenOptions[question.id];
+    if (
+      typeof selectedIdx !== "number" ||
+      !Number.isInteger(selectedIdx) ||
+      selectedIdx < 0 ||
+      selectedIdx >= question.o.length
+    ) {
+      return null;
+    }
+    answers[question.id] = selectedIdx;
+  }
+
   return {
+    submissionId,
+    schemaVersion: SCHEMA_VERSION,
     submittedAt: new Date().toISOString(),
+    answers,
     profile: {
       nama: profile.nama.trim(),
       telp: profile.telp.trim(),

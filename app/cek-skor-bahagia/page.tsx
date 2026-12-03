@@ -53,7 +53,8 @@ export default function CekSkorBahagiaPage() {
     screen,
     profile,
     metrics,
-    resultData
+    resultData,
+    chosenOptions
   );
 
   return (

@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-02] - Expand Telegram Red Flags to Scores 0–2 with Score-0 Highlight
+
+### Changed
+- **Google Apps Script (`scripts/google-apps-script.gs`)**:
+  - Expanded Telegram Red Flags section from `Kebiasaan Skor 0` to `Kebiasaan Skor 0–2`, adding contextual `flagLabels` for every `0–2` answer option across all 27 questions in `MASTER_QUESTIONS_V1`.
+  - Sorted flagged items within each pillar by ascending score (`0`, `1`, `2`) and formatted `score === 0` with `🔴 <b>... (Skor 0)</b>` vs. `🟠` (`Skor 1`) and `🟡` (`Skor 2`) for clear visual contrast within Telegram's supported HTML tags.
+- **Documentation (`ARCHITECTURE.md`, `UPDATE.md`, `scripts/SETUP_SHEETS_TELEGRAM.md`)**:
+  - Documented the expanded `Kebiasaan Skor 0–2` Telegram summary and visual severity markers.
+
+## [2026-12-02] - Relational 3-Tab Google Sheets Schema & Telegram Red Flags
+
+### Changed
+- **Submission Payload & Validation (`types/bahagia.ts`, `lib/bahagia-constants.ts`, `lib/bahagia-utils.ts`, `hooks/useSaveResult.ts`, `app/api/save-result/route.ts`, `app/cek-skor-bahagia/page.tsx`)**:
+  - Added `SCHEMA_VERSION = "v1"`, `generateSubmissionId()` (`BG-YYYYMMDD-XXXX`), and compact `answers: Record<number, number>` (mapping Question ID `1..27` to selected option index `0..3`) to `SaveResultPayload`.
+  - Updated `useSaveResult` to pass `chosenOptions`, maintain a stable `submissionId` per screening result across retries, and safely parse non-JSON error responses.
+  - Updated `POST /api/save-result` to validate `submissionId`, `schemaVersion`, and all 27 question option indices within valid option bounds before forwarding to `GOOGLE_SHEETS_WEBHOOK_URL`.
+- **Google Apps Script 3-Tab Relational Storage & Telegram Alerts (`scripts/google-apps-script.gs`)**:
+  - Upgraded `Submissions` tab (24 existing summary columns + `Submission_ID`, `Schema_Version`, and `Answer_Vector` plain-text Q1..Q27 vector).
+  - Added `Master_Questions` tab auto-created and seeded with the 27-question `v1` catalog (texts and option scores).
+  - Added `Submission_Answers` tab auto-created and populated via a single batch `getRange(...).setValues(...)` write of all 27 answer rows per submission.
+  - Upgraded Telegram HTML notification (`disable_web_page_preview: true`) with `Submission_ID`, `Timestamp`, clickable Indonesian WhatsApp link (`https://wa.me/62...`), waist-circumference `⚠️` indicator, and `🚩 Red Flags — Kebiasaan Skor 0` grouped by pillar (`Nourish`, `Move`, `Recover`, `Hydrate`, `Balance`).
+- **Documentation (`ARCHITECTURE.md`, `scripts/SETUP_SHEETS_TELEGRAM.md`)**:
+  - Updated architecture overview, data flow, and setup instructions for the 3-tab relational schema and new payload fields.
+
 ## [2026-12-02] - Save Results to Google Sheets & Telegram Notification
 
 ### Added

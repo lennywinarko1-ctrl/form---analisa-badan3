@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { buildSaveResultPayload } from "@/lib/bahagia-utils";
+import {
+  buildSaveResultPayload,
+  generateSubmissionId,
+} from "@/lib/bahagia-utils";
 import type {
   ComputedMetrics,
   ResultData,
@@ -16,11 +19,14 @@ export function useSaveResult(
   screen: ScreenId,
   profile: UserProfile,
   metrics: ComputedMetrics | null,
-  resultData: ResultData | null
+  resultData: ResultData | null,
+  chosenOptions: Record<number, number>
 ) {
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
   const lastSavedSignatureRef = useRef<string | null>(null);
+  const activeSignatureRef = useRef<string | null>(null);
+  const activeSubmissionIdRef = useRef<string | null>(null);
   const lastPayloadRef = useRef<SaveResultPayload | null>(null);
 
   const postResult = useCallback(
@@ -40,12 +46,19 @@ export function useSaveResult(
           signal,
         });
 
-        const data = (await res.json()) as SaveResultResponse;
+        const rawText = await res.text();
+        let data: SaveResultResponse | null = null;
+        try {
+          data = JSON.parse(rawText) as SaveResultResponse;
+        } catch {
+          data = null;
+        }
 
-        if (!res.ok || !data.ok) {
+        if (!res.ok || !data?.ok) {
           setSaveStatus("error");
           setSaveError(
-            data.error ?? "Gagal menyimpan hasil skrining. Silakan coba lagi."
+            data?.error ??
+              `Gagal menyimpan hasil skrining (HTTP ${res.status}). Silakan coba lagi.`
           );
           return;
         }
@@ -67,13 +80,28 @@ export function useSaveResult(
   useEffect(() => {
     if (screen !== "scr-result" || !metrics || !resultData) return;
 
-    const payload = buildSaveResultPayload(profile, metrics, resultData);
-    if (!payload) return;
-
     const signature = JSON.stringify({
-      profile: payload.profile,
-      scores: payload.scores,
+      profile,
+      answers: chosenOptions,
+      total: resultData.total,
     });
+
+    if (
+      activeSignatureRef.current !== signature ||
+      !activeSubmissionIdRef.current
+    ) {
+      activeSignatureRef.current = signature;
+      activeSubmissionIdRef.current = generateSubmissionId();
+    }
+
+    const payload = buildSaveResultPayload(
+      profile,
+      metrics,
+      resultData,
+      chosenOptions,
+      activeSubmissionIdRef.current
+    );
+    if (!payload) return;
 
     lastPayloadRef.current = payload;
 
@@ -90,16 +118,12 @@ export function useSaveResult(
       clearTimeout(timerId);
       controller.abort();
     };
-  }, [screen, profile, metrics, resultData, postResult]);
+  }, [screen, profile, metrics, resultData, chosenOptions, postResult]);
 
   const retrySave = useCallback(() => {
     const payload = lastPayloadRef.current;
-    if (!payload) return;
-
-    const signature = JSON.stringify({
-      profile: payload.profile,
-      scores: payload.scores,
-    });
+    const signature = activeSignatureRef.current;
+    if (!payload || !signature) return;
 
     void postResult(payload, signature);
   }, [postResult]);

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { QUESTIONS, SCHEMA_VERSION } from "@/lib/bahagia-constants";
 import type { SaveResultPayload, SaveResultResponse } from "@/types/bahagia";
 
 const ALLOWED_ACTIVITIES = new Set([1.2, 1.375, 1.55, 1.725, 1.9]);
 const BLOCKED_HOSTS = new Set(["localhost", "127.0.0.1", "0.0.0.0", "::1"]);
+const SUBMISSION_ID_PATTERN = /^BG-\d{8}-[A-Z0-9]{4}$/;
 
 function isFiniteInRange(value: unknown, min: number, max: number): value is number {
   return (
@@ -59,10 +61,42 @@ function parseAndValidatePayload(body: unknown): {
   }
 
   const raw = body as Record<string, unknown>;
+  const submissionId = raw.submissionId;
+  const schemaVersion = raw.schemaVersion;
+  const rawAnswers = raw.answers as Record<string, unknown> | undefined;
   const profile = raw.profile as Record<string, unknown> | undefined;
   const metrics = raw.metrics as Record<string, unknown> | undefined;
   const scores = raw.scores as Record<string, unknown> | undefined;
   const insights = raw.insights as Record<string, unknown> | undefined;
+
+  if (
+    typeof submissionId !== "string" ||
+    !SUBMISSION_ID_PATTERN.test(submissionId.trim())
+  ) {
+    return { error: "Invalid submissionId format." };
+  }
+
+  if (schemaVersion !== SCHEMA_VERSION) {
+    return { error: "Unsupported schemaVersion." };
+  }
+
+  if (!rawAnswers || typeof rawAnswers !== "object" || Array.isArray(rawAnswers)) {
+    return { error: "Missing or invalid answers map." };
+  }
+
+  const normalizedAnswers: Record<number, number> = {};
+  for (const question of QUESTIONS) {
+    const val = rawAnswers[String(question.id)];
+    if (
+      typeof val !== "number" ||
+      !Number.isInteger(val) ||
+      val < 0 ||
+      val >= question.o.length
+    ) {
+      return { error: `Invalid answer for question ${question.id}.` };
+    }
+    normalizedAnswers[question.id] = val;
+  }
 
   if (!profile || !metrics || !scores || !insights) {
     return { error: "Missing required result sections." };
@@ -144,7 +178,10 @@ function parseAndValidatePayload(body: unknown): {
 
   return {
     data: {
+      submissionId: submissionId.trim(),
+      schemaVersion: SCHEMA_VERSION,
       submittedAt,
+      answers: normalizedAnswers,
       profile: {
         nama: profile.nama.trim(),
         telp: profile.telp.trim(),

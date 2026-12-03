@@ -47,13 +47,13 @@
 ├── hooks/
 │   ├── useBahagiaQuiz.ts       # Screening state machine, navigation, form validation, scoring
 │   ├── useResultAnimation.ts   # Count-up score ticker, ring arc, and bar fill animation timing
-│   ├── useSaveResult.ts        # Auto-saves completed results to /api/save-result with dedupe & retry
+│   ├── useSaveResult.ts        # Auto-saves completed results (with stable submissionId) to /api/save-result
 │   └── useShareScore.ts        # Offscreen story card generation, Web Share API, toast feedback
 ├── lib/
-│   ├── bahagia-constants.ts    # Image base path, activity labels, 5 pillars, 27 questions, labels, tips, programs
-│   └── bahagia-utils.ts        # IMT/BMR/TDEE math, scoring aggregation, save payload builder, html2canvas helpers
+│   ├── bahagia-constants.ts    # Schema version ("v1"), image base, activity labels, 5 pillars, 27 questions, labels, tips, programs
+│   └── bahagia-utils.ts        # IMT/BMR/TDEE math, scoring aggregation, submissionId & save payload builder, html2canvas helpers
 ├── scripts/
-│   ├── google-apps-script.gs   # Google Apps Script (Code.gs) for Google Sheets logging & Telegram summary
+│   ├── google-apps-script.gs   # Google Apps Script (Code.gs) for 3-tab relational Sheets logging & Telegram Red Flags summary
 │   └── SETUP_SHEETS_TELEGRAM.md # Step-by-step deployment & configuration guide
 ├── types/
 │   └── bahagia.ts              # Shared TypeScript types & interfaces for screening, results, and save API
@@ -89,8 +89,8 @@
 
 ### Server API Route (`app/api/save-result/route.ts`)
 - Accepts `POST` JSON payloads matching `SaveResultPayload`.
-- Validates `process.env.GOOGLE_SHEETS_WEBHOOK_URL` (server-only, HTTPS, non-private host) and validates all profile, metric, score, and insight fields.
-- Forwards the sanitized JSON payload to Google Apps Script (`redirect: "follow"`, 12s timeout) and returns structured `{ ok, message | error }` responses.
+- Validates `process.env.GOOGLE_SHEETS_WEBHOOK_URL` (server-only, HTTPS, non-private host) and strictly validates `submissionId` (`BG-YYYYMMDD-XXXX`), `schemaVersion` (`v1`), all 27 question option indices (`answers`), plus profile, metric, score, and insight fields.
+- Forwards the normalized JSON payload to Google Apps Script (`redirect: "follow"`, 12s timeout) and returns structured `{ ok, message | error }` responses.
 
 ---
 
@@ -110,10 +110,14 @@
    - Combines `bodyScore` (max 10) + pillar totals (max 90) = 0–100 `total`.
    - Matches `LABELS` tier, builds `rows` for UI bars, ranks `strengths` (≥75%) and `improves` (<75%), and formats `shareRows` for the 9:16 story image.
 4. **Result Persistence & Notifications (`useSaveResult` → `/api/save-result` → `google-apps-script.gs`)**:
-   - Upon entering `scr-result`, `useSaveResult` builds `SaveResultPayload` via `buildSaveResultPayload` and posts once per unique profile/score signature to `/api/save-result`.
+   - Upon entering `scr-result`, `useSaveResult` generates a stable `submissionId` (`BG-YYYYMMDD-XXXX` via `generateSubmissionId`), attaches `schemaVersion: "v1"` and the 27-question option index map `answers` (`chosenOptions`), and posts once per unique profile/answer/score signature to `/api/save-result`.
    - `SaveStatusNotice` displays saving, saved, or retryable error states inside `ResultScreen`.
    - `/api/save-result` validates the payload server-side and forwards it to `GOOGLE_SHEETS_WEBHOOK_URL`.
-   - `scripts/google-apps-script.gs` appends a row to the `Results` sheet (auto-creating headers and freezing row 1 when empty) and sends a Telegram HTML summary using `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` stored in Apps Script `ScriptProperties`.
+   - `scripts/google-apps-script.gs` writes relationally across 3 auto-initialized Google Sheets tabs:
+     - `Submissions`: 24 summary columns + `Submission_ID`, `Schema_Version`, and `Answer_Vector` (comma-separated Q1..Q27 indices).
+     - `Master_Questions`: Auto-seeded 27-question catalog (`v1`) with option texts and scores.
+     - `Submission_Answers`: 27 answer rows (`Submission_ID`, `Schema_Version`, `Question_ID`, `Option_Index`, `Score`) written in one batch `setValues()` call.
+   - After releasing the spreadsheet lock, Apps Script sends a Telegram HTML summary (using `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` from `ScriptProperties`) featuring `Submission_ID`, `Timestamp`, a clickable Indonesian WhatsApp link (`https://wa.me/62...`), full metrics/pillar scores, and `🚩 Red Flags — Kebiasaan Skor 0–2` grouped by pillar (sorted by lowest score first, with `🔴` bold highlight for score `0` vs. `🟠`/`🟡` for scores `1–2`, since Telegram HTML `parse_mode` does not support custom font color tags).
 5. **Result Animations & Image Sharing (`useResultAnimation`, `useShareScore`)**:
    - `useResultAnimation` triggers the count-up ticker, SVG ring stroke offset transition, and bar width transition upon entering `scr-result`.
    - `useShareScore` pre-renders the offscreen `.share-card` DOM node via `generateShareImageBlob` (`html2canvas`) 1.5s after reaching `scr-result` and shares via `navigator.share` or triggers a PNG download with toast feedback.

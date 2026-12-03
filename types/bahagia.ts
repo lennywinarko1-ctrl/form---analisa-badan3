@@ -120,7 +120,10 @@ export interface ProgressMeta {
 export type SaveStatus = "idle" | "saving" | "saved" | "error";
 
 export interface SaveResultPayload {
+  submissionId: string;
+  schemaVersion: "v1";
   submittedAt: string;
+  answers: Record<number, number>;
   profile: {
     nama: string;
     telp: string;

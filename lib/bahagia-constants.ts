@@ -6,6 +6,7 @@ import type {
   ResultLabel,
 } from "@/types/bahagia";
 
+export const SCHEMA_VERSION = "v1" as const;
 export const IMG_BASE = "/bahagia-score/images/";
 export const STORY_W = 1080;
 export const CARD_W = 540;
